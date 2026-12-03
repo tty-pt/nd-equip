@@ -1,4 +1,21 @@
-## [1.1.0]
+## [1.0.5] - 2026-12-02
+
+### Changed
+- Updated README with full 9/9 platform install matrix and published updated software docs.
+
+## [1.0.4] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `Doxyfile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, updated `Doxyfile` `@INCLUDE` to `../libstele/mk/Doxyfile`, and added explicit `libstele` packaging dependencies in CI (`185003e`, `03da38a`, `e21aaea`, `42393ad`, `b6af636`).
+- Removed `#ifdef __wasm__` guards around `bud_app_set_state()` in `on_equip_modal_close()` and `nd_equip_on_action()` (`include/nd/equip-ui.h`) to enable native client UI state updates alongside WASM.
+- Stopped event propagation (`bud_event_stop_propagation()`) in `on_equip_modal_close()` (`include/nd/equip-ui.h`).
+- Refactored stllog logging comments, removed add-prefix paths, and cleaned dependencies.
+
+## [1.0.3]
 
 - **Paper Doll UI Modal (`ux/equip_ui.c`, `<nd/equip-ui.h>`)**:
   - Implemented 4x5 paper doll modal overlay with interactive unequip triggers across all 9 body equipment slots.
@@ -19,7 +36,7 @@
   installed packages named in `.github/workflows/ci.yml`. The build now
   resolves `<nd/…>` the way a packager sees it.
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-equip-Darwin` so no other platform is affected.
